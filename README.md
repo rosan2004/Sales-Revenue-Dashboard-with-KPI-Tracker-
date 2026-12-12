@@ -45,7 +45,7 @@ To ensure 100% accuracy, the following pipeline was implemented:
  1. AI-Assisted Data Auditing (GPT for Excel)
  Utilized the **GPT for Excel** add-in to scan the raw dataset for data quality issues.
  The AI successfully flagged **13 blank cells** in critical columns (such as `Customer ID`) and identified anomalies in the transaction sequence.
-Preview Data_Clean_Using_Ai
+Data_Clean_Using_Ai![Preview](Data_Clean_Using_Ai)
 2. Power Query ETL (Extract, Transform, Load)
 The raw data was ingested into **Power Query** where the following cleaning steps were applied:
  **Removed Duplicates:** Identified and removed 6 duplicate transaction records.
