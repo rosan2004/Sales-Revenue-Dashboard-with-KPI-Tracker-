@@ -2,9 +2,7 @@
 
 An interactive, dynamic Microsoft Excel dashboard designed to analyze sales performance, track key revenue metrics, and visualize regional and product-level trends.
 
-![Dashboard Preview](�PNG
-
-)
+![Dashboard Preview](Dashboard)
 
 ## 📌 Project Overview
 This project transforms raw transactional data into a clean, star-schema data model using Power Query. It features a single-screen presentation layer with custom KPI cards, dynamic charts, and interactive slicers, alongside a dedicated KPI tracking sheet for target vs. actual analysis.
