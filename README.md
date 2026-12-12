@@ -35,8 +35,22 @@ To ensure data integrity and dynamic reporting, the workbook utilizes:
 - **`SUMIFS` / `INDEX-MATCH`:** For cross-referencing dimension tables.
 - **Advanced Formatting:** `TEXT()`, `ROUNDUP()`, and custom number formatting for financial metrics.
 - **VBA (`ThisWorkbook.RefreshAll`):** To automate data refreshing.
+## 🛠️ Data Cleaning & Transformation Pipeline
 
-## 🚀 How to Use
+Data integrity was a priority for this project. The raw dataset contained anomalies, including missing values, duplicates, and nulls, which caused initial discrepancies in revenue totals. 
+
+To ensure 100% accuracy, the following pipeline was implemented:
+
+ 1. AI-Assisted Data Auditing (GPT for Excel)
+ Utilized the **GPT for Excel** add-in to scan the raw dataset for data quality issues.
+ The AI successfully flagged **13 blank cells** in critical columns (such as `Customer ID`) and identified anomalies in the transaction sequence.
+
+2. Power Query ETL (Extract, Transform, Load)
+The raw data was ingested into **Power Query** where the following cleaning steps were applied:
+ **Removed Duplicates:** Identified and removed 6 duplicate transaction records.
+ **Handled Nulls:** Applied a "Remove Empty" filter on the `Order ID` column to drop incomplete records (e.g., transaction `ORD00013` which had a `null` customer).
+ **Result:** The dataset was successfully standardized to exactly **500 clean, unique transaction rows**, ensuring all PivotTables and KPI cards reconcile perfectly to the final revenue total.
+🚀 How to Use
 1. Download the `Sales_Revenue_KPI_Dashboard.xlsx` file from this repository.
 2. Open it in Microsoft Excel (Windows is recommended for full VBA support).
 3. If prompted, click **"Enable Content"** or **"Enable Macros"** at the top.
@@ -45,9 +59,9 @@ To ensure data integrity and dynamic reporting, the workbook utilizes:
 6. Click the **"🔄 Refresh Data"** button to trigger the VBA macro and update the workbook.
 
 ## 📈 Key Insights Extracted
-- **Regional Dominance:** The East region generates the highest sales (₹407K) and profit (₹137K).
-- **Product Performance:** Chairs are the top-selling category by both revenue and volume, while USB Drives generate strong margins.
-- **Customer Concentration:** The top 5 customers (Vivian, Alaia, Harold, Maria, Aurora) account for over ₹120K in revenue.
+ **Regional Dominance:** The East region generates the highest sales (₹407K) and profit (₹137K).
+ **Product Performance:** Chairs are the top-selling category by both revenue and volume, while USB Drives generate strong margins.
+ **Customer Concentration:** The top 5 customers (Vivian, Alaia, Harold, Maria, Aurora) account for over ₹120K in revenue.
 
 ## 📜 License
 This project is open-source and available under the MIT License. Data is synthetic and intended for portfolio/educational purposes only.
