@@ -53,7 +53,7 @@ The raw data was ingested into **Power Query** where the following cleaning step
  **Result:** The dataset was successfully standardized to exactly **500 clean, unique transaction rows**, ensuring all PivotTables and KPI cards reconcile perfectly to the final revenue total.
    Power Query Use![Preview](Power_Query_Use)
 🚀 How to Use
-1. Download the (Sales_Revenue_KPI_Dashboard.xlsx) file from this repository.
+1. Download the 'Sales_Revenue_KPI_Dashboard.xlsx' file from this repository.
 2. Open it in Microsoft Excel (Windows is recommended for full VBA support).
 3. If prompted, click **"Enable Content"** or **"Enable Macros"** at the top.
 4. Go to the **Dashboard** tab.
