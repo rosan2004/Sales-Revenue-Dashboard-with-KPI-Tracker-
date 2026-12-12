@@ -51,6 +51,7 @@ The raw data was ingested into **Power Query** where the following cleaning step
  **Removed Duplicates:** Identified and removed 6 duplicate transaction records.
  **Handled Nulls:** Applied a "Remove Empty" filter on the `Order ID` column to drop incomplete records (e.g., transaction `ORD00013` which had a `null` customer).
  **Result:** The dataset was successfully standardized to exactly **500 clean, unique transaction rows**, ensuring all PivotTables and KPI cards reconcile perfectly to the final revenue total.
+   Power Query Use![Preview](Power_Query_Use)
 🚀 How to Use
 1. Download the `Sales_Revenue_KPI_Dashboard.xlsx` file from this repository.
 2. Open it in Microsoft Excel (Windows is recommended for full VBA support).
