@@ -1,71 +1,91 @@
-📊 Sales Revenue Dashboard & KPI Tracker
+# Sales Revenue Dashboard & KPI Tracker
 
-An interactive, dynamic Microsoft Excel dashboard designed to analyze sales performance, track key revenue metrics, and visualize regional and product-level trends.
+An Excel-based sales analytics project for exploring revenue performance and comparing key metrics with targets.
 
-![Dashboard Preview](Dashboard)
+![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Platform: Microsoft Excel](https://img.shields.io/badge/Platform-Microsoft%20Excel-217346?logo=microsoftexcel&logoColor=white)
 
-## 📌 Project Overview
-This project transforms raw transactional data into a clean, star-schema data model using Power Query. It features a single-screen presentation layer with custom KPI cards, dynamic charts, and interactive slicers, alongside a dedicated KPI tracking sheet for target vs. actual analysis.
+This repository contains an Excel dashboard project and screenshots. It has no automated build pipeline, so a build-status badge does not apply.
 
-- **Tools Used:** Microsoft Excel (Power Query, Power Pivot, PivotTables, VBA)
-- **Data Size:** 500+ sales transactions, 100 customers, 50 products.
-- **Data Source:** Synthetic/Educational dataset (no real PII).
+## Overview
 
-## ✨ Key Features
-- **Power Query Data Pipeline:** Cleaned and transformed raw data, generated custom columns (Cost, Sales, Profit, Quarter, Month), and structured dimensions.
-- **Interactive Dashboard:** A completely custom UI/UX built inside Excel. Includes 5 KPI cards (Revenue, Orders, Quantity, AOV, Customers), 8 dynamic charts, and connected slicers.
-- **KPI Tracker Sheet:** Compares Actual performance against business Targets, calculating variance and using conditional formatting (RAG status) to highlight underperforming metrics.
-- **VBA Automation:** A custom macro bound to a "Refresh" button allows users to update the entire dashboard with one click.
+The project is intended to turn sales transactions into an interactive view of revenue, orders, quantity, average order value, customers, and product or regional trends. Its KPI tracker is described as comparing actual results with targets. The project exists to make these sales measures easier to explore and to support business reporting from a single workbook.
 
-## 📂 Workbook Structure
-| Sheet Name | Purpose |
-| :--- | :--- |
-| `Dashboard` | The main presentation layer with KPI cards, charts, and slicers. |
-| `KPI Tracker` | Actual vs. Target comparisons with RAG (Red/Amber/Green) status. |
-| `Pivot Table` | The analytical engine containing all source PivotTables and Charts. |
-| `Clean Data` | The core Fact Table processed and enriched via Power Query. |
-| `Customer Details` | Customer dimension table (ID, Name, Region). |
-| `Product Details` | Product dimension table (ID, Category, Unit Price). |
-| `Raw_data` | Untouched raw data source. |
+**Repository limitation:** the committed `Sales_Revenue_KPI_Dashboard.xlsx` is currently only two bytes and is not a valid Excel workbook. The screenshots and the existing project description are present, but the workbook's sheets, formulas, queries, charts, and macros cannot be inspected or run from this file. Replace it with a valid workbook before following the workbook usage instructions below.
 
-## 🧮 Formulas & Functions Used
-To ensure data integrity and dynamic reporting, the workbook utilizes:
- **Power Query M:** For data ingestion and transformation (`Table.Distinct`, `Table.AddColumn`).
- **`GETPIVOTDATA`:** To link the KPI Cards directly to the PivotTables.
- **`SUMIFS` / `INDEX-MATCH`:** For cross-referencing dimension tables.
- **Advanced Formatting:** `TEXT()`, `ROUNDUP()`, and custom number formatting for financial metrics.
- **VBA (`ThisWorkbook.RefreshAll`):** To automate data refreshing.
-  
-## 🛠️ Data Cleaning & Transformation Pipeline
+## Key features
 
-Data integrity was a priority for this project. The raw dataset contained anomalies, including missing values, duplicates, and nulls, which caused initial discrepancies in revenue totals. 
+The existing project description identifies these intended features; they cannot be independently verified until a valid workbook is available:
 
-To ensure 100% accuracy, the following pipeline was implemented:
+- KPI cards for revenue, orders, quantity, average order value, and customers.
+- Interactive charts and slicers for exploring sales trends.
+- A KPI tracker for actual-versus-target analysis, including variance and status formatting.
+- A Power Query transformation pipeline and PivotTable-based analysis.
+- A documented Office Script example for cleaning data and recalculating cost and profit fields.
 
- **1. AI-Assisted Data Auditing (GPT for Excel)**
- Utilized the **GPT for Excel** add-in to scan the raw dataset for data quality issues.
- The AI successfully flagged **13 blank cells** in critical columns (such as `Customer ID`) and identified anomalies in the transaction sequence.
-Data_Clean_Using_Ai![Preview](Data_Clean_Using_Ai)
-**2. Power Query ETL (Extract, Transform, Load)**
-The raw data was ingested into **Power Query** where the following cleaning steps were applied:
- **Removed Duplicates:** Identified and removed 6 duplicate transaction records.
- **Handled Nulls:** Applied a "Remove Empty" filter on the `Order ID` column to drop incomplete records (e.g., transaction `ORD00013` which had a `null` customer).
- **Result:** The dataset was successfully standardized to exactly **500 clean, unique transaction rows**, ensuring all PivotTables and KPI cards reconcile perfectly to the final revenue total.
-   Power Query Use![Preview](Power_Query_Use)
-   
-   ## ⚙️ Automation & Macros
+## Technologies
 
-The workbook features a fully automated data-cleaning pipeline triggered by a custom UI button, ensuring that the dashboard is always working with 100% clean data.
+- Microsoft Excel workbook format.
+- Power Query (M), PivotTables, PivotCharts, and slicers, as described by the project.
+- Office Scripts (TypeScript), represented by the script example in the original project documentation.
+- Excel formulas including `GETPIVOTDATA`, `SUMIFS`, and `INDEX`/`MATCH`, as described by the project.
 
-### 1. One-Click Data Cleaning (Office Scripts)
-A custom red **"Clean Data"** button is bound to an Office Script (TypeScript). When clicked, it automatically executes the following ETL (Extract, Transform, Load) steps on the raw data:
- Removes duplicate `Order ID` records from the `Raw_data` table.
- Recalculates the `Cost Price` (`=M2/J2`).
- Recalculates `Total Cost` and auto-fills it down the column.
- Recalculates `Profit` (`=N2-M2`).
+There are no Python or Node.js source projects or dependency manifests in this repository. No `requirements.txt` or `package.json` is needed. The earlier README also mentioned VBA; however, VBA cannot be embedded in an `.xlsx` file, and the current file is invalid, so that functionality is unverified.
 
-**The Office Script Code:**
-typescript
+## Project structure
+
+```text
+.
+├── README.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── .gitignore
+├── Sales_Revenue_KPI_Dashboard.xlsx  # Presently an invalid, 2-byte placeholder
+├── Dashboard                         # Dashboard screenshot (PNG; extension omitted)
+├── Data_Clean_Using_Ai               # Data-audit screenshot (PNG; extension omitted)
+├── Power_Query_Use                   # Power Query screenshot (PNG; extension omitted)
+├── Micro                             # Automation screenshot (PNG; extension omitted)
+└── Column remove                     # Additional screenshot (PNG; extension omitted)
+```
+
+The repository is flat; it has no application source, test suite, or API implementation.
+
+## Prerequisites
+
+- Git, if cloning the repository.
+- Microsoft Excel with Power Query and PivotTable support to work with a valid copy of the workbook.
+- Excel for the web to run Office Scripts, if the final workbook uses the documented script.
+
+## Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/rosan2004/Sales-Revenue-Dashboard-with-KPI-Tracker-.git
+   cd Sales-Revenue-Dashboard-with-KPI-Tracker-
+   ```
+
+2. Obtain or add a valid `Sales_Revenue_KPI_Dashboard.xlsx` workbook. The file currently in this repository cannot be opened as an Excel workbook.
+3. Open the valid workbook in Microsoft Excel. Enable macros or scripts only if you trust and have reviewed the workbook's contents.
+
+There are no package installation steps.
+
+## Usage
+
+Once a valid workbook is available:
+
+1. Open `Sales_Revenue_KPI_Dashboard.xlsx` in Excel.
+2. Select the **Dashboard** sheet.
+3. Use the workbook's slicers to filter sales measures, if present.
+4. Use the KPI tracker to compare actual values with targets, if present.
+5. Refresh workbook data using Excel's refresh controls. Use a custom refresh button only if it exists in the validated workbook.
+
+The workbook currently stored in the repository is not runnable. No application command or code API is provided.
+
+The previous README included this Office Script as an example. Its logic is reproduced below and has not been validated because the workbook is unavailable. The comment documents the function without changing its behavior:
+
+```typescript
+/** Cleans the active worksheet's sales table and fills the documented cost and profit formulas. */
 function main(workbook: ExcelScript.Workbook) {
 	let selectedSheet = workbook.getActiveWorksheet();
 	// Set range B1 on selectedSheet
@@ -81,20 +101,49 @@ function main(workbook: ExcelScript.Workbook) {
 	selectedSheet.getRange("N2").autoFill("N2:N498", ExcelScript.AutoFillType.fillDefault);
 	// Set range O2 on selectedSheet
 	selectedSheet.getRange("O2").setFormula("=N2-M2");
-}  
-Automation![Preview](Micro)
-🚀 How to Use
-1. Download the **"Sales_Revenue_KPI_Dashboard.xlsx"** file from this repository.
-2. Open it in Microsoft Excel (Windows is recommended for full VBA support).
-3. If prompted, click **"Enable Content"** or **"Enable Macros"** at the top.
-4. Go to the **Dashboard** tab.
-5. Use the **Month**, **Item Category**, and **Region** slicers to filter all charts and KPIs dynamically.
-6. Click the **"🔄 Refresh Data"** button to trigger the VBA macro and update the workbook.
+}
+```
 
-## 📈 Key Insights Extracted
- **Regional Dominance:** The East region generates the highest sales (₹407K) and profit (₹137K).
- **Product Performance:** Chairs are the top-selling category by both revenue and volume, while USB Drives generate strong margins.
- **Customer Concentration:** The top 5 customers (Vivian, Alaia, Harold, Maria, Aurora) account for over ₹120K in revenue.
+## Configuration and environment
 
-## 📜 License
-This project is open-source and available under the MIT License. Data is synthetic and intended for portfolio/educational purposes only.
+There are no project-specific environment variables or configuration files. Data connections, refresh behavior, and workbook settings would be configured within a valid Excel workbook.
+
+## Screenshots and demo
+
+Screenshots currently available in the repository:
+
+### Dashboard
+
+![Sales dashboard screenshot](Dashboard)
+
+### Data cleaning and Power Query
+
+![Data quality review screenshot](Data_Clean_Using_Ai)
+
+![Power Query screenshot](Power_Query_Use)
+
+### Automation
+
+![Automation screenshot](Micro)
+
+These are static images, not a live demo. A valid workbook is needed for an interactive demonstration.
+
+## API documentation
+
+Not applicable. This is a spreadsheet project and does not expose an HTTP or programming API.
+
+## Testing
+
+There is no automated test suite or build command in the repository. After obtaining a valid workbook, verify that it opens in Excel, refreshes its data connections, updates its PivotTables/charts, and calculates KPI values as expected. Those checks cannot be performed against the current two-byte file.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the fork, branch, commit, and pull request workflow.
+
+## License
+
+This project is distributed under the MIT License. See [LICENSE](LICENSE).
+
+## Author and contact
+
+Maintainer: [@rosan2004](https://github.com/rosan2004). For questions or suggestions, open a GitHub issue in this repository.

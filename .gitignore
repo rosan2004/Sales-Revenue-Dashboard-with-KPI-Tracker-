@@ -1,0 +1,9 @@
+# Excel lock and temporary files
+~$*
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
