@@ -30,11 +30,12 @@ This project transforms raw transactional data into a clean, star-schema data mo
 
 ## 🧮 Formulas & Functions Used
 To ensure data integrity and dynamic reporting, the workbook utilizes:
-- **Power Query M:** For data ingestion and transformation (`Table.Distinct`, `Table.AddColumn`).
-- **`GETPIVOTDATA`:** To link the KPI Cards directly to the PivotTables.
-- **`SUMIFS` / `INDEX-MATCH`:** For cross-referencing dimension tables.
-- **Advanced Formatting:** `TEXT()`, `ROUNDUP()`, and custom number formatting for financial metrics.
-- **VBA (`ThisWorkbook.RefreshAll`):** To automate data refreshing.
+ **Power Query M:** For data ingestion and transformation (`Table.Distinct`, `Table.AddColumn`).
+ **`GETPIVOTDATA`:** To link the KPI Cards directly to the PivotTables.
+ **`SUMIFS` / `INDEX-MATCH`:** For cross-referencing dimension tables.
+ **Advanced Formatting:** `TEXT()`, `ROUNDUP()`, and custom number formatting for financial metrics.
+ **VBA (`ThisWorkbook.RefreshAll`):** To automate data refreshing.
+  
 ## 🛠️ Data Cleaning & Transformation Pipeline
 
 Data integrity was a priority for this project. The raw dataset contained anomalies, including missing values, duplicates, and nulls, which caused initial discrepancies in revenue totals. 
@@ -44,7 +45,7 @@ To ensure 100% accuracy, the following pipeline was implemented:
  1. AI-Assisted Data Auditing (GPT for Excel)
  Utilized the **GPT for Excel** add-in to scan the raw dataset for data quality issues.
  The AI successfully flagged **13 blank cells** in critical columns (such as `Customer ID`) and identified anomalies in the transaction sequence.
-
+Preview Data_Clean_Using_Ai
 2. Power Query ETL (Extract, Transform, Load)
 The raw data was ingested into **Power Query** where the following cleaning steps were applied:
  **Removed Duplicates:** Identified and removed 6 duplicate transaction records.
