@@ -42,16 +42,47 @@ Data integrity was a priority for this project. The raw dataset contained anomal
 
 To ensure 100% accuracy, the following pipeline was implemented:
 
- 1. AI-Assisted Data Auditing (GPT for Excel)
+ **1. AI-Assisted Data Auditing (GPT for Excel)**
  Utilized the **GPT for Excel** add-in to scan the raw dataset for data quality issues.
  The AI successfully flagged **13 blank cells** in critical columns (such as `Customer ID`) and identified anomalies in the transaction sequence.
 Data_Clean_Using_Ai![Preview](Data_Clean_Using_Ai)
-2. Power Query ETL (Extract, Transform, Load)
+**2. Power Query ETL (Extract, Transform, Load)**
 The raw data was ingested into **Power Query** where the following cleaning steps were applied:
  **Removed Duplicates:** Identified and removed 6 duplicate transaction records.
  **Handled Nulls:** Applied a "Remove Empty" filter on the `Order ID` column to drop incomplete records (e.g., transaction `ORD00013` which had a `null` customer).
  **Result:** The dataset was successfully standardized to exactly **500 clean, unique transaction rows**, ensuring all PivotTables and KPI cards reconcile perfectly to the final revenue total.
    Power Query Use![Preview](Power_Query_Use)
+   
+   ## ⚙️ Automation & Macros
+
+The workbook features a fully automated data-cleaning pipeline triggered by a custom UI button, ensuring that the dashboard is always working with 100% clean data.
+
+### 1. One-Click Data Cleaning (Office Scripts)
+A custom red **"Clean Data"** button is bound to an Office Script (TypeScript). When clicked, it automatically executes the following ETL (Extract, Transform, Load) steps on the raw data:
+ Removes duplicate `Order ID` records from the `Raw_data` table.
+ Recalculates the `Cost Price` (`=M2/J2`).
+ Recalculates `Total Cost` and auto-fills it down the column.
+ Recalculates `Profit` (`=N2-M2`).
+
+**The Office Script Code:**
+typescript
+function main(workbook: ExcelScript.Workbook) {
+	let selectedSheet = workbook.getActiveWorksheet();
+	// Set range B1 on selectedSheet
+	selectedSheet.getRange("B1").setValue("Order Date");
+	let raw_data = workbook.getTable("Raw_data");
+	// Remove duplicates from table raw_data
+	raw_data.getRange().removeDuplicates([0], true);
+	// Set range K2 on selectedSheet
+	selectedSheet.getRange("K2").setFormula("=M2/J2");
+	// Set range N2 on selectedSheet
+	selectedSheet.getRange("N2").setFormula("=L2*J2");
+	// Auto fill range
+	selectedSheet.getRange("N2").autoFill("N2:N498", ExcelScript.AutoFillType.fillDefault);
+	// Set range O2 on selectedSheet
+	selectedSheet.getRange("O2").setFormula("=N2-M2");
+}  
+Automation![Preview](Micro)
 🚀 How to Use
 1. Download the **"Sales_Revenue_KPI_Dashboard.xlsx"** file from this repository.
 2. Open it in Microsoft Excel (Windows is recommended for full VBA support).
