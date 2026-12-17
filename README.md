@@ -124,7 +124,7 @@ Screenshots currently available in the repository:
 
 ### Automation
 
-![Automation screenshot](Micro)
+![Automation screenshot](Macros)
 
 These are static images, not a live demo. A valid workbook is needed for an interactive demonstration.
 
