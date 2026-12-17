@@ -44,7 +44,7 @@ There are no Python or Node.js source projects or dependency manifests in this r
 ├── Dashboard                         # Dashboard screenshot (PNG; extension omitted)
 ├── Data_Clean_Using_Ai               # Data-audit screenshot (PNG; extension omitted)
 ├── Power_Query_Use                   # Power Query screenshot (PNG; extension omitted)
-├── Micro                             # Automation screenshot (PNG; extension omitted)
+├── Macros                             # Automation screenshot (PNG; extension omitted)
 └── Column remove                     # Additional screenshot (PNG; extension omitted)
 ```
 
